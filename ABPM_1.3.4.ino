@@ -202,32 +202,51 @@ GMedian3<int> filterGyroX;         // Фильтр гироскоп ось X
 GMedian3<int> filterGyroY;         // Фильтр гироскоп ось Y
 GMedian3<int> filterGyroZ;         // Фильтр гироскоп ось Z
 
+// Чтение одного регистра BMI160 по SPI (отдельная транзакция с CS)
+uint8_t bmi160ReadReg(uint8_t reg)
+{
+    digitalWrite(IMU_CS_PIN, LOW);
+    SPI.transfer(0x80 | reg);
+    uint8_t val = SPI.transfer(0x00);
+    digitalWrite(IMU_CS_PIN, HIGH);
+    delayMicroseconds(10);
+    return val;
+}
+
 // Проверка связи с BMI160
 bool checkBMI160 ()
 {
     SPI.begin();
     SPI.beginTransaction(SPISettings(100000, MSBFIRST, SPI_MODE0)); // Настраиваем шину SPI
-    
-    digitalWrite(IMU_CS_PIN, LOW);
-    SPI.transfer(0x80 | 0x7F);     // Для переключения в SPI режим необходимо прочитать любой регистр, читаем 0X7F
-    SPI.transfer(0x00);            // Dummy read
 
-    delayMicroseconds(10);
+    // Каждая команда - отдельная транзакция: внутри одной транзакции BMI160
+    // воспринимает последующие байты как продолжение burst-чтения, а не как запись.
+    bmi160ReadReg(0x7F);           // Dummy read: фронт CS переводит BMI160 в режим SPI
 
-    SPI.transfer(0x7E);            // Soft Reset
+    digitalWrite(IMU_CS_PIN, LOW); // Soft Reset (после сброса интерфейс возвращается в I2C)
+    SPI.transfer(0x7E);
     SPI.transfer(0xB6);
     digitalWrite(IMU_CS_PIN, HIGH);
-    delay(1);
-    
-    digitalWrite(IMU_CS_PIN, LOW);
-    SPI.transfer(0x80 | 0x00);     // Читаем Chip ID
-    uint8_t chip_id = SPI.transfer(0x00);
-    digitalWrite(IMU_CS_PIN, HIGH);
-    delay(1);
+    delay(10);
+
+    bmi160ReadReg(0x7F);           // Повторный dummy read: снова включаем SPI после сброса
+    uint8_t chip_id = bmi160ReadReg(0x00); // Читаем Chip ID
+
     SPI.endTransaction();
     SPI.end();
     return (chip_id == 0xD1);
-    
+}
+
+// Безопасное чтение настроек из ПЗУ (на новом чипе все ячейки = 0xFF)
+uint8_t readScanSlot()             // 3 - SCAN_ANGLE_1, 4 - SCAN_ANGLE_2 (он же режим мигания)
+{
+  uint8_t v = EEPROM.read(61);
+  return (v == 3 || v == 4) ? v : 4;
+}
+
+bool readStabilizationMode()
+{
+  return EEPROM.read(60) == 1;
 }
 
 // Мигаем светодиодом N раз
@@ -275,6 +294,7 @@ void ledBlink(uint8_t _ledPin, uint32_t _blinkPeriod, uint8_t _blinkMode)
    0B01010101  //Blink mode 6 - Частые короткие вспышки (4 раза в секунду)
   };
 
+  if (_blinkMode >= sizeof(modes)) _blinkMode = 0;   // Защита от выхода за границы массива
   uint8_t  modes_count = modes[_blinkMode];
 
       if (millis() - tmr_Led > _blinkPeriod){
@@ -320,7 +340,7 @@ void addCodeRF(){
         // Записываем в EEPROM нули
         for (uint8_t i = 0; i<36; i++)
         {
-          EEPROM.put(i, 0);
+          EEPROM.update(i, 0);     // Побайтно, чтобы не задеть ячейку 36 (AccelOffset X)
         }
         DEBUG_PRINTLN("EEPROM ERASED");
         settingComplite = true;
@@ -525,13 +545,8 @@ void calibrateIMU()
   EEPROM.put(68, trimGyroOffsetX);
   EEPROM.put(69, trimGyroOffsetY);
   EEPROM.put(70, trimGyroOffsetZ);
-#elif
-  EEPROM.put(65, 0);
-  EEPROM.put(66, 0);
-  EEPROM.put(67, 0);
-  EEPROM.put(68, 0);
-  EEPROM.put(69, 0);
-  EEPROM.put(70, 0);
+#else
+  for (uint8_t i = 65; i <= 70; i++) EEPROM.update(i, 0);
 #endif
 
 #ifdef DEBUG   // Печатаем калибровочные коэффициенты
@@ -662,9 +677,6 @@ void setup() {
         ledBlinkN(LED_PIN, 70, 10);
     }
 
-
-enableIMU = true;
-
   if (enableIMU)
     {
       BMI160.begin(BMI160GenClass::SPI_MODE, IMU_CS_PIN);
@@ -692,7 +704,6 @@ enableIMU = true;
   holdMode ? stepper.enable() : stepper.disable();
   stepper.setAcceleration(ACCELERATION * GEAR_RATIO);   // установка ускорения в шагах/сек/сек
   stepper.setMaxSpeed(SPEED_MAX * GEAR_RATIO);          // установка скорости в шагах/сек/сек
-  stepper.disable();
   mySwitch.enableReceive(0);                            // Инициализация приемника на pin 2 (Interrupt 0)
   EEPROM.get(0, transmitButtonCode_A);                  // Читаем из ПЗУ массив кодов кнопок А
   EEPROM.get(12, transmitButtonCode_B);                 // Читаем из ПЗУ массив кодов кнопок В
@@ -731,6 +742,17 @@ enableIMU = true;
   EEPROM.get(68, trimGyroOffsetX);
   EEPROM.get(69, trimGyroOffsetY);
   EEPROM.get(70, trimGyroOffsetZ);
+
+  // Калибровка ни разу не выполнялась (ПЗУ = 0xFF -> NaN): работаем без оффсетов
+  if (isnan(accelOffsetX) || isnan(accelOffsetY) || isnan(accelOffsetZ) ||
+      isnan(gyroOffsetX)  || isnan(gyroOffsetY)  || isnan(gyroOffsetZ))
+    {
+      accelOffsetX = accelOffsetY = accelOffsetZ = 0;
+      gyroOffsetX = gyroOffsetY = gyroOffsetZ = 0;
+      trimAccelOffsetX = trimAccelOffsetY = trimAccelOffsetZ = 0;
+      trimGyroOffsetX = trimGyroOffsetY = trimGyroOffsetZ = 0;
+      DEBUG_PRINTLN("No calibration data in EEPROM");
+    }
 
   if (enableIMU)
     {
@@ -774,11 +796,11 @@ enableIMU = true;
 
     }
 
-  enableIMU ? stabilizationMode = EEPROM.read(60) : stabilizationMode = false; // Читаем режим
+  enableIMU ? stabilizationMode = readStabilizationMode() : stabilizationMode = false; // Читаем режим
   //holdMode = true;
   if (stabilizationMode && holdMode) blinkMode = 2;
   else blinkMode = holdMode;
-  EEPROM.read(61) == 3 ? scanAngle = SCAN_ANGLE_1 : scanAngle = SCAN_ANGLE_2;
+  readScanSlot() == 3 ? scanAngle = SCAN_ANGLE_1 : scanAngle = SCAN_ANGLE_2;
 
   DEBUG_PRINTLN();
   DEBUG_PRINTLN("Run");
@@ -812,7 +834,7 @@ void loop() {
         {   
             int EepromSpeed;
             EEPROM.get (62, EepromSpeed);
-            stepper.setMaxSpeed(map(EepromSpeed, 0, 1023, SPEED_MIN, SPEED_MAX) * GEAR_RATIO);
+            stepper.setMaxSpeed(map(constrain(EepromSpeed, 0, 1023), 0, 1023, SPEED_MIN, SPEED_MAX) * GEAR_RATIO);
         }
        
     }
@@ -835,10 +857,10 @@ void loop() {
       brakeButtonPinState = false;
       if (millis() - btnBrakeTimer > 2000 && enableIMU)
         { 
-          stabilizationMode = EEPROM.read(60);
+          stabilizationMode = readStabilizationMode();
           stabilizationMode = !stabilizationMode;
           EEPROM.write(60, stabilizationMode);
-          stabilizationMode = EEPROM.read(60);
+          stabilizationMode = readStabilizationMode();
           if (stabilizationMode && holdMode) blinkMode = 2;
           else blinkMode = holdMode;
           #ifdef DEBUG
@@ -893,7 +915,7 @@ void loop() {
         if (!scanMode)
         {
           stepper.brake();
-          enableIMU ? stabilizationMode = EEPROM.read(60) : stabilizationMode = false;
+          enableIMU ? stabilizationMode = readStabilizationMode() : stabilizationMode = false;
           if (stabilizationMode && holdMode) blinkMode = 2;
           else blinkMode = holdMode;
           basePoint = currentAngle;
@@ -929,7 +951,7 @@ void loop() {
     leftButtonPinState = false;
         if (!scanMode) {
           stepper.brake();
-          enableIMU ? stabilizationMode = EEPROM.read(60) : stabilizationMode = false;
+          enableIMU ? stabilizationMode = readStabilizationMode() : stabilizationMode = false;
           if (stabilizationMode && holdMode) blinkMode = 2;
           else blinkMode = holdMode;
           basePoint = currentAngle;
@@ -959,7 +981,7 @@ void loop() {
         DEBUG_PRINTLN("Scan mode on");
       }
 
-    blinkMode = EEPROM.read(61);
+    blinkMode = readScanSlot();
     dir = true; 
     delay(500);
   }
@@ -971,10 +993,10 @@ void loop() {
     scanButtonPinState = false;
     if (millis() - btnScanTimer > 2000)
         {
-          EEPROM.read(61) == 3 ? EEPROM.write(61, 4) : EEPROM.write(61, 3);
-          EEPROM.read(61) == 3 ? scanAngle = SCAN_ANGLE_1 : scanAngle = SCAN_ANGLE_2;
-          blinkMode = EEPROM.read(61);
-          DEBUG_PRINTLN(EEPROM.read(61) == 3 ? "SCAN_ANGLE_1" : "SCAN_ANGLE_2");
+          readScanSlot() == 3 ? EEPROM.write(61, 4) : EEPROM.write(61, 3);
+          readScanSlot() == 3 ? scanAngle = SCAN_ANGLE_1 : scanAngle = SCAN_ANGLE_2;
+          blinkMode = readScanSlot();
+          DEBUG_PRINTLN(readScanSlot() == 3 ? "SCAN_ANGLE_1" : "SCAN_ANGLE_2");
         }
      }
  
@@ -1006,18 +1028,18 @@ if (scanMode)
 8 - 11   Кнопка А брелок #3
 12 - 15  Кнопка B брелок #1
 16 - 19  Кнопка B брелок #2
-20 - 23  Кнопка А брелок #3
+20 - 23  Кнопка B брелок #3
 24 - 27  Кнопка A+B брелок #1
 28 - 31  Кнопка А+B брелок #2
 32 - 35  Кнопка А+B брелок #3
 36 - 39  AccelerometrOffset X (float)
 40 - 43  AccelerometrOffset Y (float)
-44 - 47  AccelerometrOffset Y (float)
+44 - 47  AccelerometrOffset Z (float)
 48 - 51  GyroOffset X (float)
 52 - 55  GyroOffset Y (float)
-56 - 59  GyroOffset Y (float)
+56 - 59  GyroOffset Z (float)
 60       stabilizationMode (bool)
-61       Угол сканирования (2 или 3 он же режим мигания светодиода в scanMode)
+61       Угол сканирования (3 или 4 он же режим мигания светодиода в scanMode)
 62 - 64  Положение потенциометра (int)
 65       trimAccelOffsetX
 66       trimAccelOffsetY

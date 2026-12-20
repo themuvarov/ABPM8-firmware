@@ -1,0 +1,72 @@
+<mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1100" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="mt" value="&lt;b&gt;Узел поворота v2: прямой привод, DM542 + 36 В&lt;/b&gt; (вид сбоку, сверху вниз)" style="text;html=1;fontSize=18;align=left;" vertex="1" parent="1">
+      <mxGeometry x="40" y="10" width="1100" height="35" as="geometry" />
+    </mxCell>
+    <mxCell id="box" value="&lt;b&gt;Корпус электроники IP65&lt;/b&gt;&lt;br&gt;Nano, DM542, XL6019, MP1584, SYN480R&lt;br&gt;DM542 и XL6019 — радиаторами к металлической стенке (≈ 6 Вт тепла)&lt;br&gt;&lt;b&gt;BMI160 жёстко на корпусе&lt;/b&gt;, параллельно палубе" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="40" y="70" width="300" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="mot" value="&lt;b&gt;Мотор NEMA 23&lt;/b&gt; 57HS112, вал Ø8 мм вниз&lt;br&gt;фланец 57 мм, 4×M5 к кронштейну" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="440" y="70" width="300" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="cpl" value="&lt;b&gt;Гибкая муфта&lt;/b&gt; 8 мм → Ø штанги&lt;br&gt;(кулачковая с эластомером, «паук»)&lt;br&gt;передаёт только крутящий момент" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="440" y="190" width="300" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="br1" value="&lt;b&gt;Подшипник верхний&lt;/b&gt; (корпусной, напр. KFL/UCFL под Ø штанги)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="440" y="300" width="300" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="br2" value="&lt;b&gt;Подшипник нижний&lt;/b&gt;&lt;br&gt;разнос с верхним ≥ 100–150 мм" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="440" y="395" width="300" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="seal" value="&lt;b&gt;Манжета/сальник&lt;/b&gt; + стопорное кольцо (осевая фиксация)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="440" y="490" width="300" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="brk" value="&lt;b&gt;Кронштейн на транец/борт&lt;/b&gt; (несёт мотор и оба подшипника)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="440" y="580" width="300" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="pole" value="&lt;b&gt;Штанга&lt;/b&gt; Ø≈30 мм, погружение 1 м" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="440" y="670" width="300" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="sens" value="&lt;b&gt;Датчик Panoptix / ActiveTarget&lt;/b&gt;&lt;br&gt;ось вращения через центр датчика" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="440" y="760" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="water" value="~ ~ ~ уровень воды ~ ~ ~" style="text;html=1;fontSize=12;fontColor=#3366CC;align=center;" vertex="1" parent="1">
+      <mxGeometry x="440" y="630" width="300" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="mot" target="cpl">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="cpl" target="br1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="br1" target="br2">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="br2" target="seal">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="seal" target="brk">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="brk" target="pole">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e7" style="html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="pole" target="sens">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e8" value="кабель мотора 4×0,75, GX16-4" style="html=1;endArrow=none;strokeWidth=2;dashed=1;fontSize=10;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="box" target="mot">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="calc" value="&lt;b&gt;Расчёт нагрузок v2&lt;/b&gt; (5 км/ч = 1,4 м/с, погружение 1 м)&lt;br&gt;&lt;br&gt;&lt;b&gt;Нагрузка на оси&lt;/b&gt; (не изменилась)&lt;br&gt;• датчик боком, плечо 10 см (худший случай): &lt;b&gt;≈ 1,4 Н·м&lt;/b&gt;&lt;br&gt;• ось через центр датчика: 0,1–0,3 Н·м&lt;br&gt;&lt;br&gt;&lt;b&gt;Момент мотора ≈ 3 Н·м × I / 4,2 А&lt;/b&gt;&lt;br&gt;• v1, TMC2160 ≈ 2 А RMS: ≈ 1,4 Н·м, запас ≈ 1×&lt;br&gt;• &lt;b&gt;v2, DM542 3,0 А RMS: ≈ 2,1 Н·м, запас ≈ 1,5×&lt;/b&gt;&lt;br&gt;• покой SW4=OFF (1,5 А): ≈ 1,05 Н·м, меньше худшего случая&lt;br&gt;• покой SW4=ON (3 А): ≈ 2,1 Н·м&lt;br&gt;&lt;br&gt;&lt;b&gt;Зачем 36 В&lt;/b&gt;&lt;br&gt;Напряжение не повышает момент на малой скорости, оно только поддерживает ток на высокой. Нарастание тока τ ≈ L·I/U (L≈5 мГн): 12 В → 1,75 мс (момент держится до ≈ 280 полных шаг/с ≈ 85 об/мин), 36 В → 0,6 мс (≈ 250 об/мин). Прошивка крутит не быстрее 15 об/мин (50 полных шаг/с). Прирост усилия даёт &lt;b&gt;ток&lt;/b&gt; (3 А против 2 А). Без повышения напряжения DM542 не обойтись: ему нужно ≥ 20 В. Достаточно и 24 В.&lt;br&gt;&lt;br&gt;&lt;b&gt;Изгиб&lt;/b&gt; (не изменился): ≈ 15 Н·м на штанге. Принимают 2 подшипника, мотор связан со штангой только гибкой муфтой." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="790" y="70" width="470" height="560" as="geometry" />
+    </mxCell>
+    <mxCell id="hold" value="&lt;b&gt;Удержание (по прошивке) с DM542&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Тормоз&lt;/b&gt; (ровный свет): ENA+ = LOW, обмотки под током. Ток в покое задаёт SW4: ON — 100 %, OFF — 50 %&lt;br&gt;• &lt;b&gt;Удержание курса&lt;/b&gt; (медленное мигание): доворот каждые 250 мс при отклонении &gt; 0,45°&lt;br&gt;• Короткое нажатие BRAKE: ENA+ = HIGH, DM542 обесточивает обмотки, вал свободен&lt;br&gt;• Датчик ставят боком к потоку → SW4 = ON. Ось через центр датчика → можно SW4 = OFF (экономия ≈ 1,5 А от АКБ)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="790" y="650" width="470" height="210" as="geometry" />
+    </mxCell>
+    <mxCell id="bom" value="&lt;b&gt;Механика&lt;/b&gt; (≈ 1 800–7 500 ₽ без редуктора): кожух мотора, муфта, вал/штанга, 2 подшипника, кронштейн, манжета, крепёж из нержавейки A4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="40" y="220" width="300" height="120" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

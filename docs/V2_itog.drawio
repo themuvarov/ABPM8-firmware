@@ -1,0 +1,517 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram name="Страница-1" id="f4FX2rtO0a6yjIvmzkzB">
+    <mxGraphModel dx="1222" dy="738" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="mt" parent="1" style="text;html=1;fontSize=18;align=left;" value="&lt;b&gt;Узел поворота v2: прямой привод, DM542 + 36 В&lt;/b&gt; (вид сбоку, сверху вниз)" vertex="1">
+          <mxGeometry height="35" width="1100" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;Корпус электроники IP65&lt;/b&gt;&lt;br&gt;Nano, DM542, XL6019, MP1584, SYN480R&lt;br&gt;DM542 и XL6019 — радиаторами к металлической стенке (≈ 6 Вт тепла)&lt;br&gt;&lt;b&gt;BMI160 жёстко на корпусе&lt;/b&gt;, параллельно палубе" vertex="1">
+          <mxGeometry height="110" width="300" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="mot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="&lt;b&gt;Мотор NEMA 23&lt;/b&gt; 57HS112, вал Ø8 мм вниз&lt;br&gt;фланец 57 мм, 4×M5 к кронштейну" vertex="1">
+          <mxGeometry height="80" width="300" x="440" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cpl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;Гибкая муфта&lt;/b&gt; 8 мм → Ø штанги&lt;br&gt;(кулачковая с эластомером, «паук»)&lt;br&gt;передаёт только крутящий момент" vertex="1">
+          <mxGeometry height="70" width="300" x="440" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="br1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&lt;b&gt;Подшипник верхний&lt;/b&gt; (корпусной, напр. KFL/UCFL под Ø штанги)" vertex="1">
+          <mxGeometry height="55" width="300" x="440" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="br2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&lt;b&gt;Подшипник нижний&lt;/b&gt;&lt;br&gt;разнос с верхним ≥ 100–150 мм" vertex="1">
+          <mxGeometry height="55" width="300" x="440" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="seal" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;Манжета/сальник&lt;/b&gt; + стопорное кольцо (осевая фиксация)" vertex="1">
+          <mxGeometry height="50" width="300" x="440" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="brk" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;Кронштейн на транец/борт&lt;/b&gt; (несёт мотор и оба подшипника)" vertex="1">
+          <mxGeometry height="50" width="300" x="440" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="pole" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;Штанга&lt;/b&gt; Ø≈30 мм, погружение 1 м" vertex="1">
+          <mxGeometry height="50" width="300" x="440" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="sens" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="&lt;b&gt;Датчик Panoptix / ActiveTarget&lt;/b&gt;&lt;br&gt;ось вращения через центр датчика" vertex="1">
+          <mxGeometry height="60" width="300" x="440" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="water" parent="1" style="text;html=1;fontSize=12;fontColor=#3366CC;align=center;" value="~ ~ ~ уровень воды ~ ~ ~" vertex="1">
+          <mxGeometry height="40" width="300" x="440" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="mot" style="html=1;endArrow=block;strokeWidth=2;" target="cpl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="cpl" style="html=1;endArrow=block;strokeWidth=2;" target="br1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="br1" style="html=1;endArrow=block;strokeWidth=2;" target="br2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="br2" style="html=1;endArrow=block;strokeWidth=2;" target="seal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="seal" style="html=1;endArrow=block;strokeWidth=2;" target="brk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="brk" style="html=1;endArrow=block;strokeWidth=2;" target="pole">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="pole" style="html=1;endArrow=block;strokeWidth=2;" target="sens">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="box" style="html=1;endArrow=none;strokeWidth=2;dashed=1;fontSize=10;edgeStyle=orthogonalEdgeStyle;" target="mot" value="кабель мотора 4×0,75, GX16-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="calc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" value="&lt;b&gt;Расчёт нагрузок v2&lt;/b&gt; (5 км/ч = 1,4 м/с, погружение 1 м)&lt;br&gt;&lt;br&gt;&lt;b&gt;Нагрузка на оси&lt;/b&gt; (не изменилась)&lt;br&gt;• датчик боком, плечо 10 см (худший случай): &lt;b&gt;≈ 1,4 Н·м&lt;/b&gt;&lt;br&gt;• ось через центр датчика: 0,1–0,3 Н·м&lt;br&gt;&lt;br&gt;&lt;b&gt;Момент мотора ≈ 3 Н·м × I / 4,2 А&lt;/b&gt;&lt;br&gt;• v1, TMC2160 ≈ 2 А RMS: ≈ 1,4 Н·м, запас ≈ 1×&lt;br&gt;• &lt;b&gt;v2, DM542 3,0 А RMS: ≈ 2,1 Н·м, запас ≈ 1,5×&lt;/b&gt;&lt;br&gt;• покой SW4=OFF (1,5 А): ≈ 1,05 Н·м, меньше худшего случая&lt;br&gt;• покой SW4=ON (3 А): ≈ 2,1 Н·м&lt;br&gt;&lt;br&gt;&lt;b&gt;Зачем 36 В&lt;/b&gt;&lt;br&gt;Напряжение не повышает момент на малой скорости, оно только поддерживает ток на высокой. Нарастание тока τ ≈ L·I/U (L≈5 мГн): 12 В → 1,75 мс (момент держится до ≈ 280 полных шаг/с ≈ 85 об/мин), 36 В → 0,6 мс (≈ 250 об/мин). Прошивка крутит не быстрее 15 об/мин (50 полных шаг/с). Прирост усилия даёт &lt;b&gt;ток&lt;/b&gt; (3 А против 2 А). Без повышения напряжения DM542 не обойтись: ему нужно ≥ 20 В. Достаточно и 24 В.&lt;br&gt;&lt;br&gt;&lt;b&gt;Изгиб&lt;/b&gt; (не изменился): ≈ 15 Н·м на штанге. Принимают 2 подшипника, мотор связан со штангой только гибкой муфтой." vertex="1">
+          <mxGeometry height="560" width="470" x="790" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="hold" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" value="&lt;b&gt;Удержание (по прошивке) с DM542&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Тормоз&lt;/b&gt; (ровный свет): ENA+ = LOW, обмотки под током. Ток в покое задаёт SW4: ON — 100 %, OFF — 50 %&lt;br&gt;• &lt;b&gt;Удержание курса&lt;/b&gt; (медленное мигание): доворот каждые 250 мс при отклонении &gt; 0,45°&lt;br&gt;• Короткое нажатие BRAKE: ENA+ = HIGH, DM542 обесточивает обмотки, вал свободен&lt;br&gt;• Датчик ставят боком к потоку → SW4 = ON. Ось через центр датчика → можно SW4 = OFF (экономия ≈ 1,5 А от АКБ)" vertex="1">
+          <mxGeometry height="210" width="470" x="790" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="bom" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;fontSize=12;" value="&lt;b&gt;Механика&lt;/b&gt; (≈ 1 800–7 500 ₽ без редуктора): кожух мотора, муфта, вал/штанга, 2 подшипника, кронштейн, манжета, крепёж из нержавейки A4" vertex="1">
+          <mxGeometry height="120" width="300" x="40" y="220" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="jlyRSi53hdb79GxcS-cM" name="Страница-2">
+    <mxGraphModel dx="1852" dy="1118" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;fontSize=18;" value="&lt;b&gt;Ротатор ABPM8 v1.3.4 — схема распайки v2&lt;/b&gt;: DM542 + XL6019 (36 В на мотор), светодиод 12 В через транзисторный ключ" vertex="1">
+          <mxGeometry height="35" width="1540" x="40" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="bat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;align=left;spacingLeft=10;" value="&lt;b&gt;АКБ 12 В&lt;/b&gt;&lt;br&gt;бортовая сеть" vertex="1">
+          <mxGeometry height="110" width="240" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="bat_p" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#b85450;" value="+12 В" vertex="1">
+          <mxGeometry height="28" width="90" x="190" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="bat_n" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#000000;" value="− (масса)" vertex="1">
+          <mxGeometry height="28" width="90" x="190" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="fuse" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="&lt;b&gt;FUSE1 5 А&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="80" x="300" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="w_bf" edge="1" parent="1" source="bat_p" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#CC0000;jumpStyle=arc;fontSize=10;" target="fuse" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="net12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#b85450;" value="NET +12V_LED →" vertex="1">
+          <mxGeometry height="24" width="130" x="420" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;DC/DC MP1584EN&lt;/b&gt;&lt;br&gt;12 → 9 В&lt;br&gt;&lt;i&gt;только от 12 В!&lt;br&gt;(max вход 28 В)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="100" width="300" x="420" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="dc_inp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#b85450;" value="IN+" vertex="1">
+          <mxGeometry height="28" width="90" x="420" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="dc_inn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="IN−" vertex="1">
+          <mxGeometry height="28" width="90" x="420" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="dc_outp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#d79b00;" value="OUT+ 9 В" vertex="1">
+          <mxGeometry height="28" width="90" x="630" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="dc_outn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="OUT−" vertex="1">
+          <mxGeometry height="28" width="90" x="630" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="xl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1bee7;strokeColor=#7B1FA2;fontSize=11;align=right;spacingRight=10;" value="&lt;b&gt;XL6019&lt;/b&gt;&lt;br&gt;повышающий&lt;br&gt;12 → 36 В&lt;br&gt;&lt;i&gt;(или 24 В)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="118" width="300" x="420" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="xl_inp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#b85450;" value="IN+" vertex="1">
+          <mxGeometry height="28" width="90" x="420" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="xl_inn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="IN−" vertex="1">
+          <mxGeometry height="28" width="90" x="420" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="xl_outp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#7B1FA2;" value="OUT+ 36 В" vertex="1">
+          <mxGeometry height="28" width="80" x="440" y="362" as="geometry" />
+        </mxCell>
+        <mxCell id="xl_outn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="OUT−" vertex="1">
+          <mxGeometry height="28" width="80" x="530" y="362" as="geometry" />
+        </mxCell>
+        <mxCell id="w_f_dc" edge="1" parent="1" source="fuse" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#CC0000;jumpStyle=arc;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="dc_inp" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="80" />
+              <mxPoint x="400" y="194" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_f_xl" edge="1" parent="1" source="fuse" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#CC0000;jumpStyle=arc;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="xl_inp" value="12 В, ≥1 мм²">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="80" />
+              <mxPoint x="400" y="304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_f_led" edge="1" parent="1" source="fuse" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#CC0000;jumpStyle=arc;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="net12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="80" />
+              <mxPoint x="400" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_n_dc" edge="1" parent="1" source="bat_n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#000000;jumpStyle=arc;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="dc_inn" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="130" />
+              <mxPoint x="295" y="244" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_n_xl" edge="1" parent="1" source="bat_n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#000000;jumpStyle=arc;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="xl_inn" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="130" />
+              <mxPoint x="295" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_9v" edge="1" parent="1" source="dc_outp" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#FFB300;jumpStyle=arc;fontSize=10;" target="n_vin" value="9 В">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_9g" edge="1" parent="1" source="dc_outn" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;jumpStyle=arc;fontSize=10;" target="n_gnd1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fuse2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;FUSE2 3 А&lt;/b&gt;" vertex="1">
+          <mxGeometry height="26" width="70" x="445" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="dm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;verticalAlign=top;spacingTop=40;" value="&lt;b&gt;DM542&lt;/b&gt;&lt;br&gt;драйвер&lt;br&gt;шагового&lt;br&gt;мотора&lt;br&gt;20–50 В&lt;br&gt;до 4,2 А пик" vertex="1">
+          <mxGeometry height="330" width="300" x="420" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_v" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#7B1FA2;" value="+V (DC+)" vertex="1">
+          <mxGeometry height="28" width="80" x="440" y="446" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_g" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#666666;" value="GND (DC−)" vertex="1">
+          <mxGeometry height="28" width="80" x="530" y="446" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_ap" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#9673a6;" value="A+" vertex="1">
+          <mxGeometry height="28" width="90" x="420" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_an" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#9673a6;" value="A−" vertex="1">
+          <mxGeometry height="28" width="90" x="420" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_bp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#9673a6;" value="B+" vertex="1">
+          <mxGeometry height="28" width="90" x="420" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_bn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#9673a6;" value="B−" vertex="1">
+          <mxGeometry height="28" width="90" x="420" y="686" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_pul" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="PUL+" vertex="1">
+          <mxGeometry height="28" width="90" x="630" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_dir" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="DIR+" vertex="1">
+          <mxGeometry height="28" width="90" x="630" y="506" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_ena" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="ENA+" vertex="1">
+          <mxGeometry height="28" width="90" x="630" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_com" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=9;strokeColor=#666666;" value="PUL− DIR− ENA−" vertex="1">
+          <mxGeometry height="28" width="90" x="630" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_jmp" parent="1" style="text;html=1;whiteSpace=wrap;align=left;fontSize=9;" value="↑ три минуса — перемычкой, на GND (общий катод)" vertex="1">
+          <mxGeometry height="30" width="120" x="600" y="614" as="geometry" />
+        </mxCell>
+        <mxCell id="w_36a" edge="1" parent="1" source="xl_outp" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#7B1FA2;jumpStyle=arc;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="fuse2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_36b" edge="1" parent="1" source="fuse2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#7B1FA2;jumpStyle=arc;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="dm_v" value="36 В">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_36g" edge="1" parent="1" source="xl_outn" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#000000;jumpStyle=arc;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="dm_g" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cap" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#7B1FA2;align=left;verticalAlign=top;spacingLeft=6;spacingTop=3;fontSize=9;" value="C1 1000 мкФ / 63 В low-ESR — прямо на клеммах +V/GND DM542" vertex="1">
+          <mxGeometry height="36" width="120" x="600" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="w_pul" edge="1" parent="1" source="dm_pul" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#E6C200;jumpStyle=arc;fontSize=10;" target="n_d6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_dir" edge="1" parent="1" source="dm_dir" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#FF8000;jumpStyle=arc;fontSize=10;" target="n_d7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_ena" edge="1" parent="1" source="dm_ena" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#00A000;jumpStyle=arc;fontSize=10;" target="n_d8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_com" edge="1" parent="1" source="dm_com" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;jumpStyle=arc;fontSize=10;" target="n_gnd2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="motor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=left;spacingLeft=8;" value="&lt;b&gt;Шаговый мотор&lt;/b&gt;&lt;br&gt;NEMA 23&lt;br&gt;57HS112-42B4D8&lt;br&gt;~3 Н·м @ 4,2 А&lt;br&gt;прямой привод&lt;br&gt;(GEAR_RATIO 1)" vertex="1">
+          <mxGeometry height="220" width="240" x="40" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="m_ap" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#9673a6;" value="обмотка A, 1" vertex="1">
+          <mxGeometry height="28" width="90" x="190" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="m_an" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#9673a6;" value="обмотка A, 2" vertex="1">
+          <mxGeometry height="28" width="90" x="190" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="m_bp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#9673a6;" value="обмотка B, 1" vertex="1">
+          <mxGeometry height="28" width="90" x="190" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="m_bn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#9673a6;" value="обмотка B, 2" vertex="1">
+          <mxGeometry height="28" width="90" x="190" y="686" as="geometry" />
+        </mxCell>
+        <mxCell id="w_ma1" edge="1" parent="1" source="m_ap" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#00A000;jumpStyle=arc;fontSize=10;" target="dm_ap" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_ma2" edge="1" parent="1" source="m_an" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#FF6600;jumpStyle=arc;fontSize=10;" target="dm_an" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_mb1" edge="1" parent="1" source="m_bp" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#000000;jumpStyle=arc;fontSize=10;" target="dm_bp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_mb2" edge="1" parent="1" source="m_bn" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=3;strokeColor=#3366CC;jumpStyle=arc;fontSize=10;" target="dm_bn" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dip" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=6;spacingTop=3;fontSize=11;" value="&lt;b&gt;DIP DM542&lt;/b&gt; (сверить с таблицей на корпусе)&lt;br&gt;• SW1–SW3 = OFF OFF OFF → 4,2 А пик / 3,0 А RMS (максимум)&lt;br&gt;• SW4 = ON → полный ток в покое (удержание ≈ 2,1 Н·м)&lt;br&gt;&amp;nbsp;&amp;nbsp;SW4 = OFF → половина тока (≈ 1,05 Н·м, меньше нагрев)&lt;br&gt;• SW5–SW8 = OFF ON OFF ON → 6400 шаг/об (MICRO_STEP 6400, прошивку не менять)&lt;br&gt;• Радиатор DM542 — к стенке корпуса" vertex="1">
+          <mxGeometry height="175" width="330" x="420" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="mnote" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=6;spacingTop=3;fontSize=11;" value="&lt;b&gt;Обмотки&lt;/b&gt;: пары найти мультиметром (≈1 Ом внутри пары). Если направление обратное — поменять A+ и A−.&lt;br&gt;Кабель 4×0,75 мм², GX16-4.&lt;br&gt;&lt;b&gt;Не отключать мотор под питанием.&lt;/b&gt;&lt;br&gt;&lt;b&gt;XL6019&lt;/b&gt;: выставить 36 В &lt;u&gt;без нагрузки&lt;/u&gt; до подключения DM542. Проверить конденсаторы на выходе модуля: нужно ≥ 50 В (лучше 63 В). Если стоят 35 В — заменить или ограничиться 24–30 В." vertex="1">
+          <mxGeometry height="205" width="250" x="40" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="nano" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="&lt;b&gt;Arduino Nano&lt;/b&gt;&lt;br&gt;ATmega328P&lt;br&gt;(CH340)&lt;br&gt;&lt;br&gt;прошивка&lt;br&gt;ABPM_1.3.4&lt;br&gt;без изменений" vertex="1">
+          <mxGeometry height="940" width="320" x="800" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_vin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#d79b00;" value="VIN" vertex="1">
+          <mxGeometry height="28" width="90" x="800" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gnd1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND" vertex="1">
+          <mxGeometry height="28" width="90" x="800" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="n_d6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="D6" vertex="1">
+          <mxGeometry height="28" width="90" x="800" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="n_d7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="D7" vertex="1">
+          <mxGeometry height="28" width="90" x="800" y="506" as="geometry" />
+        </mxCell>
+        <mxCell id="n_d8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="D8" vertex="1">
+          <mxGeometry height="28" width="90" x="800" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gnd2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND" vertex="1">
+          <mxGeometry height="28" width="90" x="800" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="n_5v_rf" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#FF0000;" value="5V *" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="n_d2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="D2 (INT0)" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gnd_rf" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND *" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="256" as="geometry" />
+        </mxCell>
+        <mxCell id="n_icsp2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#FF0000;" value="ICSP-2 (5V)" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="n_icsp6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#666666;" value="ICSP-6 (GND)" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="n_icsp3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#666666;" value="ICSP-3 (SCK/D13)" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="396" as="geometry" />
+        </mxCell>
+        <mxCell id="n_icsp4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#666666;" value="ICSP-4 (MOSI/D11)" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="n_icsp1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#666666;" value="ICSP-1 (MISO/D12)" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="n_d10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="D10 (CS)" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="516" as="geometry" />
+        </mxCell>
+        <mxCell id="n_5v_pot" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#FF0000;" value="5V *" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="n_a7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="A7" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="616" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gnd_pot" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND *" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="656" as="geometry" />
+        </mxCell>
+        <mxCell id="n_a5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="A5" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="716" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gnd_led" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND *" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="756" as="geometry" />
+        </mxCell>
+        <mxCell id="n_a3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="A3" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="816" as="geometry" />
+        </mxCell>
+        <mxCell id="n_a2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="A2" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="856" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gnd_btn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND *" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="896" as="geometry" />
+        </mxCell>
+        <mxCell id="n_a0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="A0" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="936" as="geometry" />
+        </mxCell>
+        <mxCell id="n_a1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="A1" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gnd_ped" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND *" vertex="1">
+          <mxGeometry height="28" width="90" x="1030" y="1016" as="geometry" />
+        </mxCell>
+        <mxCell id="ant" parent="1" style="text;html=1;whiteSpace=wrap;align=left;fontSize=10;" value="ANT: провод 17,3 см (λ/4), вывести из корпуса вертикально" vertex="1">
+          <mxGeometry height="35" width="300" x="1300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="syn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=right;spacingRight=10;" value="&lt;b&gt;SYN480R&lt;/b&gt;&lt;br&gt;приёмник 433 МГц" vertex="1">
+          <mxGeometry height="130" width="280" x="1300" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="s_vcc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#b85450;" value="VCC" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="s_data" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="DATA" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="s_gnd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="256" as="geometry" />
+        </mxCell>
+        <mxCell id="w_s5" edge="1" parent="1" source="n_5v_rf" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#FF6666;jumpStyle=arc;fontSize=10;" target="s_vcc" value="5 В">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_sd" edge="1" parent="1" source="n_d2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#009966;jumpStyle=arc;fontSize=10;" target="s_data" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_sg" edge="1" parent="1" source="n_gnd_rf" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;jumpStyle=arc;fontSize=10;" target="s_gnd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bmi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=right;spacingRight=10;" value="&lt;b&gt;BMI160&lt;/b&gt;&lt;br&gt;(GY-BMI160)&lt;br&gt;режим SPI&lt;br&gt;&lt;i&gt;на корпус,&lt;br&gt;параллельно палубе&lt;/i&gt;" vertex="1">
+          <mxGeometry height="250" width="280" x="1300" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="b_vin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="VIN" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="b_gnd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="GND" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="b_scl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="SCL (SCK)" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="396" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sda" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#666666;" value="SDA (SDI/MOSI)" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sao" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#666666;" value="SAO (SDO/MISO)" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="b_cs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="CS" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="516" as="geometry" />
+        </mxCell>
+        <mxCell id="w_b1" edge="1" parent="1" source="n_icsp2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#FF0000;jumpStyle=arc;fontSize=10;" target="b_vin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_b2" edge="1" parent="1" source="n_icsp6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;jumpStyle=arc;fontSize=10;" target="b_gnd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_b3" edge="1" parent="1" source="n_icsp3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#00A000;jumpStyle=arc;fontSize=10;" target="b_scl" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_b4" edge="1" parent="1" source="n_icsp4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#E6C200;jumpStyle=arc;fontSize=10;" target="b_sda" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_b5" edge="1" parent="1" source="n_icsp1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#3366CC;jumpStyle=arc;fontSize=10;" target="b_sao" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_b6" edge="1" parent="1" source="n_d10" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#777777;jumpStyle=arc;fontSize=10;" target="b_cs" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=right;spacingRight=10;" value="&lt;b&gt;Потенциометр SPEED&lt;/b&gt;&lt;br&gt;B10K" vertex="1">
+          <mxGeometry height="130" width="280" x="1300" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="p_1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#b85450;" value="крайний 1" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="p_w" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#666666;" value="средний (движок)" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="616" as="geometry" />
+        </mxCell>
+        <mxCell id="p_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="крайний 2" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="656" as="geometry" />
+        </mxCell>
+        <mxCell id="w_p1" edge="1" parent="1" source="n_5v_pot" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#FF0000;jumpStyle=arc;fontSize=10;" target="p_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_pw" edge="1" parent="1" source="n_a7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#777777;jumpStyle=arc;fontSize=10;" target="p_w" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_p2" edge="1" parent="1" source="n_gnd_pot" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;jumpStyle=arc;fontSize=10;" target="p_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rb" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=10;strokeColor=#d6b656;" value="R 1 кОм" vertex="1">
+          <mxGeometry height="22" width="75" x="1135" y="719" as="geometry" />
+        </mxCell>
+        <mxCell id="q1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" value="&lt;b&gt;Q1&lt;/b&gt;&lt;br&gt;BC337&lt;br&gt;(2N2222)&lt;br&gt;Б · К · Э" vertex="1">
+          <mxGeometry height="82" width="66" x="1222" y="708" as="geometry" />
+        </mxCell>
+        <mxCell id="led" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=right;spacingRight=10;" value="&lt;b&gt;Светодиод 12 В&lt;/b&gt;&lt;br&gt;(со встроенным резистором)" vertex="1">
+          <mxGeometry height="90" width="280" x="1300" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="l_a" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=9;strokeColor=#b85450;" value="+ ← NET +12V_LED" vertex="1">
+          <mxGeometry height="28" width="110" x="1300" y="716" as="geometry" />
+        </mxCell>
+        <mxCell id="l_k" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="−" vertex="1">
+          <mxGeometry height="28" width="110" x="1300" y="756" as="geometry" />
+        </mxCell>
+        <mxCell id="w_l1" edge="1" parent="1" source="n_a5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#8B2500;jumpStyle=arc;fontSize=10;" target="rb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_l2" edge="1" parent="1" source="rb" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#8B2500;jumpStyle=arc;fontSize=10;entryX=0;entryY=0.27;" target="q1" value="Б">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_l3" edge="1" parent="1" source="q1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#8B2500;jumpStyle=arc;fontSize=10;exitX=1;exitY=0.76;entryX=0;entryY=0.5;" target="l_k" value="К">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_l4" edge="1" parent="1" source="n_gnd_led" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;jumpStyle=arc;fontSize=10;entryX=0;entryY=0.76;" target="q1" value="Э">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="btn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=right;spacingRight=10;" value="&lt;b&gt;Кнопки (NO)&lt;/b&gt;&lt;br&gt;антивандальные 16 мм" vertex="1">
+          <mxGeometry height="120" width="280" x="1300" y="806" as="geometry" />
+        </mxCell>
+        <mxCell id="k_brake" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="BRAKE" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="816" as="geometry" />
+        </mxCell>
+        <mxCell id="k_scan" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="SCAN" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="856" as="geometry" />
+        </mxCell>
+        <mxCell id="k_com" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="общий обеих" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="896" as="geometry" />
+        </mxCell>
+        <mxCell id="w_k1" edge="1" parent="1" source="n_a3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#FF8000;jumpStyle=arc;fontSize=10;" target="k_brake" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_k2" edge="1" parent="1" source="n_a2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#3366CC;jumpStyle=arc;fontSize=10;" target="k_scan" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_k3" edge="1" parent="1" source="n_gnd_btn" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;jumpStyle=arc;fontSize=10;" target="k_com" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ped" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=right;spacingRight=10;" value="&lt;b&gt;Двойная педаль (NO)&lt;/b&gt;&lt;br&gt;экранир. кабель 3×0,25" vertex="1">
+          <mxGeometry height="125" width="280" x="1300" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_cw" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="CW (вправо)" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="936" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_ccw" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="CCW (влево)" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_com" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontSize=11;strokeColor=#666666;" value="общий" vertex="1">
+          <mxGeometry height="28" width="100" x="1300" y="1016" as="geometry" />
+        </mxCell>
+        <mxCell id="w_c1" edge="1" parent="1" source="n_a0" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#E6C200;jumpStyle=arc;fontSize=10;" target="pd_cw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_c2" edge="1" parent="1" source="n_a1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#00A000;jumpStyle=arc;fontSize=10;" target="pd_ccw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_c3" edge="1" parent="1" source="n_gnd_ped" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;jumpStyle=arc;fontSize=10;" target="pd_com" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;whiteSpace=wrap;align=left;fontSize=11;" value="&lt;b&gt;Цвета&lt;/b&gt;: &lt;font color=&#39;#CC0000&#39;&gt;■ 12 В&lt;/font&gt;  &lt;font color=&#39;#7B1FA2&#39;&gt;■ 36 В&lt;/font&gt;  &lt;font color=&#39;#FFB300&#39;&gt;■ 9 В&lt;/font&gt;  &lt;font color=&#39;#FF0000&#39;&gt;■ 5 В&lt;/font&gt;  ■ GND. Толстые — силовые ≥ 0,75 мм² (вход XL6019 ≥ 1 мм²)" vertex="1">
+          <mxGeometry height="40" width="740" x="40" y="975" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=6;spacingTop=3;fontSize=11;" value="&lt;b&gt;Что изменилось относительно v1&lt;/b&gt;&lt;br&gt;• TMC2160-OC заменён на &lt;b&gt;DM542&lt;/b&gt; (питание 20–50 В). От 12 В DM542 не запустится, поэтому мотор питается от &lt;b&gt;XL6019&lt;/b&gt; 12→36 В. MP1584EN (9 В для Nano) остаётся на 12 В: его вход рассчитан максимум на 28 В.&lt;br&gt;• Входы DM542 опторазвязанные, подключение «общий катод»: PUL+→D6, DIR+→D7, ENA+→D8, PUL−/DIR−/ENA−→GND. Прошивка выдаёт EN = LOW как «включено» (GyverStepper, _enDir=false). DM542 при LOW на ENA+ тоже включён, поэтому прошивку менять не нужно. Не подключать по схеме «общий анод»: логика ENA инвертируется, и BRAKE перестанет освобождать вал.&lt;br&gt;• Бюджет питания (3 А RMS, R≈0,9 Ом): мотор и драйвер ≈ 20–22 Вт → 36 В × 0,6 А → от АКБ ≈ 2,1–2,5 А (КПД XL6019 ≈ 85–88 %). С SW4=OFF в покое ≈ 0,7 А от АКБ.&lt;br&gt;• Светодиод 12 В: А5 открывает Q1 (ток базы ≈ 4 мА), коллектор Q1 замыкает минус светодиода на GND, плюс светодиода — на +12 В после FUSE1. Если светодиод обычный (без резистора), вместо него — LED + R 200 Ом прямо на A5, как в v1.&lt;br&gt;• &lt;b&gt;*&lt;/b&gt; 5V* и GND* — общие шины. Все GND (АКБ−, XL6019 OUT−, DM542 GND, сигнальный общий DM542, Nano) соединяются в одной точке." vertex="1">
+          <mxGeometry height="215" width="1540" x="40" y="1110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
